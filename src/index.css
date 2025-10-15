@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+.menu a.active {
+    border-bottom: 2px solid rgb(66, 66, 233);
+    color: rgb(66, 66, 233);
+}
