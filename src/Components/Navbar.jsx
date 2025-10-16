@@ -4,12 +4,29 @@ import { AuthContext } from "../context/Authcontext/Authcontext";
 
 const Navbar = () => {
 
-    const {user} = use(AuthContext)
+    const {user, signOutUser} = use(AuthContext)
+
+    const handleSignOut = () =>{
+      signOutUser()
+      .then(()=> {
+
+      })
+      .catch(error => {
+        console.log(error)
+      })
+    }
 
     const links = <>
         <li><NavLink to="/">Home</NavLink></li>
         <li><NavLink to="/login">LogIn</NavLink></li>
         <li><NavLink to="/register">Register</NavLink></li>
+        <li><NavLink to="/dashboard">Dashboard</NavLink></li>
+        {
+          user && <> 
+        <li><NavLink to="/order">Order</NavLink></li>
+        <li><NavLink to="/profile">Profile</NavLink></li>
+          </>
+        }
     </>
   return (
     <div className="navbar bg-base-100 shadow-sm">
@@ -47,7 +64,8 @@ const Navbar = () => {
         </ul>
       </div>
       <div className="navbar-end">
-        {user ? <a className="btn">Sign Out</a> : <Link to="/login" className="btn">Log In</Link>}
+        {user ? <a onClick={handleSignOut} className="btn">Sign Out</a> 
+        : <Link to="/login" className="btn">Log In</Link>}
       </div>
     </div>
   );
